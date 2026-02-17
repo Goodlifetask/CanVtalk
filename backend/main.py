@@ -79,13 +79,12 @@ async def health_check():
     }
 
 
-# TODO: Import and include routers
-# from routers import auth, sessions, mediation, insights, payments
-# app.include_router(auth.router, prefix="/api/v1/auth", tags=["Authentication"])
-# app.include_router(sessions.router, prefix="/api/v1/sessions", tags=["Sessions"])
-# app.include_router(mediation.router, prefix="/api/v1/mediation", tags=["Mediation"])
-# app.include_router(insights.router, prefix="/api/v1/insights", tags=["Insights"])
-# app.include_router(payments.router, prefix="/api/v1/payments", tags=["Payments"])
+# Import routers
+from routers import auth, sessions
+
+# Include routers
+app.include_router(auth.router, prefix="/api/v1/auth", tags=["Authentication"])
+app.include_router(sessions.router, prefix="/api/v1", tags=["Sessions"])
 
 
 if __name__ == "__main__":
